@@ -91,6 +91,13 @@ npm run android
 4. Ketuk **Simpan Key** (kunci otomatis dienkripsi oleh OS dan langsung dibersihkan dari form input).
 5. Kembali ke halaman utama, pilih model pada baris pemilih model (`GPT-4o`, `Claude 3.5 Sonnet`, atau `Gemini 2.5 Flash`), lalu mulai percakapan.
 
+## Unduh APK (Android)
+
+File `.apk` siap pasang hasil EAS Build tersedia di tautan berikut:
+
+- **Halaman EAS Build**: https://expo.dev/accounts/roisabdulfatah/projects/multi-model-ai-client/builds/8ab1d9ac-a782-4cf0-85b7-3fb6d89b9769
+- **Direct Download APK**: https://expo.dev/artifacts/eas/aUJgY90rXswRvLITm1URXi7_pZ8_na5gfk7uq-YJals.apk
+
 ## Cara Build File `.apk` (Android)
 
 ### Opsi 1: Menggunakan EAS Build (Direkomendasikan)
