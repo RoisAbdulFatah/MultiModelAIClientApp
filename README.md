@@ -63,8 +63,8 @@ multi-model-ai-client/
 ### 1. Clone Repositori & Install Dependensi
 
 ```bash
-git clone https://github.com/RoisAbdulFatah/multi-model-ai-client.git
-cd multi-model-ai-client
+git clone https://github.com/RoisAbdulFatah/MultiModelAIClientApp.git
+cd MultiModelAIClientApp
 npm install
 ```
 
