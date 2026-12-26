@@ -13,6 +13,16 @@ Aplikasi klien AI multi-model berbasis **React Native (Expo + TypeScript)** yang
   - **Sanitasi Log & Alert**: Fungsi `sanitizeErrorMessage` otomatis menyensor pola kunci sensitif (`sk-...`, `sk-ant-...`, `AIza...`, `Bearer ...`, `?key=...`) agar tidak pernah bocor ke `console.warn` atau `Alert.alert`.
 - **Manajemen Riwayat Percakapan**: Buat sesi baru, pindah antar sesi, judul sesi otomatis dari pesan pertama, dan hapus sesi beserta seluruh pesannya.
 
+## Tangkapan Layar (Screenshots)
+
+| Halaman Utama (Chat Baru) | Pengaturan API Keys (BYOK) |
+| :---: | :---: |
+| <img src="./screenshots/newchat.jpeg" alt="Halaman Utama Chat Baru" width="260" /> | <img src="./screenshots/apikey.jpeg" alt="Pengaturan API Keys BYOK" width="260" /> |
+
+| Hasil Percakapan & Markdown AI | Riwayat Percakapan (SQLite) |
+| :---: | :---: |
+| <img src="./screenshots/results.jpeg" alt="Hasil Percakapan Gemini 3.5 Flash" width="260" /> | <img src="./screenshots/riwayat.jpeg" alt="Riwayat Percakapan SQLite" width="260" /> |
+
 ## Stack Teknologi
 
 | Komponen | Library | Fungsi |
@@ -93,10 +103,10 @@ npm run android
 
 ## Unduh APK (Android)
 
-File `.apk` siap pasang hasil EAS Build tersedia di tautan berikut:
+File `.apk` siap pasang hasil EAS Build (**v1.0.1** — sudah mendukung Gemini 3.5 Flash, GPT-5.4 Mini, Claude Sonnet 4.6, dan Model ID Kustom) tersedia di tautan berikut:
 
-- **Halaman EAS Build**: https://expo.dev/accounts/roisabdulfatah/projects/multi-model-ai-client/builds/8ab1d9ac-a782-4cf0-85b7-3fb6d89b9769
-- **Direct Download APK**: https://expo.dev/artifacts/eas/aUJgY90rXswRvLITm1URXi7_pZ8_na5gfk7uq-YJals.apk
+- **Halaman EAS Build**: https://expo.dev/accounts/roisabdulfatah/projects/multi-model-ai-client/builds/c4ea7192-5f69-4ac1-82f0-9241398e3a0d
+- **Direct Download APK (v1.0.1)**: https://expo.dev/artifacts/eas/PO50KqJjMpLulNSIAemEqBTlE_74OVZ3HEGo-2YksTw.apk
 
 ## Cara Build File `.apk` (Android)
 
@@ -132,3 +142,11 @@ android/app/build/outputs/apk/release/app-release.apk
 
 - Aplikasi ini bekerja secara **client-side penuh (tanpa backend perantara)**: setiap permintaan dikirim langsung dari perangkat pengguna ke endpoint resmi OpenAI, Anthropic, atau Google.
 - Jangan pernah membagikan API Key Anda atau menyimpannya ke dalam kode sumber / repositori Git.
+
+---
+
+## Identitas Pembuat
+
+- **Nama** : Rois Abdul Fatah
+- **Prodi** : Teknik Informatika
+- **Perguruan Tinggi** : Universitas Langlangbuana
