@@ -103,10 +103,11 @@ npm run android
 
 ## Unduh APK (Android)
 
-File `.apk` siap pasang hasil EAS Build (**v1.0.1** — sudah mendukung Gemini 3.5 Flash, GPT-5.4 Mini, Claude Sonnet 4.6, dan Model ID Kustom) tersedia di tautan berikut:
+File `.apk` siap pasang (**v1.0.1** — sudah mendukung Gemini 3.5 Flash, GPT-5.4 Mini, Claude Sonnet 4.6, dan Model ID Kustom) tersedia langsung di repositori ini:
 
+- **Unduh Langsung dari GitHub (Permanen)**: [multi-model-ai-client-v1.0.1.apk](https://github.com/RoisAbdulFatah/MultiModelAIClientApp/raw/main/multi-model-ai-client-v1.0.1.apk)
 - **Halaman EAS Build**: https://expo.dev/accounts/roisabdulfatah/projects/multi-model-ai-client/builds/c4ea7192-5f69-4ac1-82f0-9241398e3a0d
-- **Direct Download APK (v1.0.1)**: https://expo.dev/artifacts/eas/PO50KqJjMpLulNSIAemEqBTlE_74OVZ3HEGo-2YksTw.apk
+- **Direct Download EAS**: https://expo.dev/artifacts/eas/PO50KqJjMpLulNSIAemEqBTlE_74OVZ3HEGo-2YksTw.apk
 
 ## Cara Build File `.apk` (Android)
 
