@@ -8,7 +8,6 @@ export interface ModelOption {
 
 export const AVAILABLE_MODELS: ModelOption[] = [
   { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash', provider: 'google' },
-  { id: 'gemini-flash-latest', label: 'Gemini Flash Latest', provider: 'google' },
   { id: 'gpt-5.4-mini', label: 'GPT-5.4 Mini', provider: 'openai' },
   { id: 'claude-sonnet-4-6', label: 'Claude Sonnet 4.6', provider: 'anthropic' },
 ];
@@ -26,7 +25,7 @@ export const PROVIDERS_META: ProviderMeta[] = [
   {
     provider: 'google',
     name: 'Google AI (Gemini)',
-    description: 'Digunakan untuk model Gemini 3.5 Flash & Gemini Flash Latest.',
+    description: 'Digunakan untuk model Gemini 3.5 Flash dan lini Gemini lainnya.',
     placeholder: 'AIza...',
     keyPrefixHint: 'Dimulai dengan AIza',
     defaultModelId: 'gemini-3.5-flash',
