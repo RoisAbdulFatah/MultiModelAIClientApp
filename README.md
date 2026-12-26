@@ -4,7 +4,7 @@ Aplikasi klien AI multi-model berbasis **React Native (Expo + TypeScript)** yang
 
 ## Fitur Utama
 
-- **Multi-Model AI Router**: Beralih antar model AI (`GPT-4o`, `Claude 3.5 Sonnet`, `Gemini 2.5 Flash`) secara instan melalui pemilih model (*horizontal pill selector*) dalam satu sesi maupun lintas sesi.
+- **Multi-Model AI Router**: Beralih antar model AI terbaru (`Gemini 3.5 Flash`, `Gemini Flash Latest`, `GPT-5.4 Mini`, `Claude Sonnet 4.6`) secara instan melalui pemilih model (*horizontal pill selector*), serta mendukung **Model ID Kustom** per provider langsung dari menu pengaturan.
 - **BYOK (Bring Your Own Key) Terenkripsi**: API Key setiap provider disimpan secara terenkripsi di tingkat OS (**Android Keystore / iOS Keychain**) melalui `expo-secure-store`, bukan di database SQLite biasa.
 - **Penyimpanan Lokal SQLite**: Daftar sesi obrolan (*threads*) dan seluruh riwayat pesan (*messages*) tersimpan secara lokal dan cepat menggunakan API sinkron modern `expo-sqlite` dengan relasi `ON DELETE CASCADE`.
 - **Rich Markdown & Code Block Copy**: Balasan AI dirender dengan `react-native-markdown-display` (heading, bold, italic, list, blockquote, tabel, inline code) lengkap dengan *custom code block* bertema gelap dan tombol **Salin / Tersalin!** menggunakan `expo-clipboard`.
@@ -89,7 +89,7 @@ npm run android
    - **Anthropic**: `sk-ant-...`
    - **Google AI (Gemini)**: `AIza...`
 4. Ketuk **Simpan Key** (kunci otomatis dienkripsi oleh OS dan langsung dibersihkan dari form input).
-5. Kembali ke halaman utama, pilih model pada baris pemilih model (`GPT-4o`, `Claude 3.5 Sonnet`, atau `Gemini 2.5 Flash`), lalu mulai percakapan.
+5. Kembali ke halaman utama, pilih model pada baris pemilih model (`Gemini 3.5 Flash`, `Gemini Flash Latest`, `GPT-5.4 Mini`, atau `Claude Sonnet 4.6`), lalu mulai percakapan. Anda juga dapat mengatur **Model ID Kustom** di menu **API Keys** bila ingin menggunakan ID model lain.
 
 ## Unduh APK (Android)
 

@@ -1,5 +1,5 @@
 import * as SQLite from 'expo-sqlite';
-import { Message, Thread } from '../types/chat';
+import { AIProvider, Message, Thread } from '../types/chat';
 
 const db = SQLite.openDatabaseSync('ai_client.db');
 
@@ -19,6 +19,10 @@ export function initDatabase(): void {
       model TEXT NOT NULL,
       createdAt INTEGER NOT NULL,
       FOREIGN KEY (threadId) REFERENCES threads(id) ON DELETE CASCADE
+    );
+    CREATE TABLE IF NOT EXISTS app_settings (
+      key TEXT PRIMARY KEY NOT NULL,
+      value TEXT NOT NULL
     );
   `);
 }
@@ -74,4 +78,31 @@ export function getMessagesByThread(threadId: string): Message[] {
     'SELECT * FROM messages WHERE threadId = ? ORDER BY createdAt ASC',
     [threadId]
   );
+}
+
+export function setCustomModelId(provider: AIProvider, modelId: string): void {
+  const trimmed = modelId.trim();
+  const key = `custom_model_${provider}`;
+  if (!trimmed) {
+    db.runSync('DELETE FROM app_settings WHERE key = ?', [key]);
+    return;
+  }
+  db.runSync(
+    'INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)',
+    [key, trimmed]
+  );
+}
+
+export function getCustomModelIds(): Partial<Record<AIProvider, string>> {
+  const rows = db.getAllSync<{ key: string; value: string }>(
+    "SELECT key, value FROM app_settings WHERE key LIKE 'custom_model_%'"
+  );
+  const result: Partial<Record<AIProvider, string>> = {};
+  for (const row of rows) {
+    const provider = row.key.replace('custom_model_', '') as AIProvider;
+    if (provider === 'openai' || provider === 'anthropic' || provider === 'google') {
+      result[provider] = row.value;
+    }
+  }
+  return result;
 }

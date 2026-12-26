@@ -14,7 +14,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AVAILABLE_MODELS, ModelOption } from '../constants/models';
 import { Message } from '../types/chat';
-import { getMessagesByThread, saveMessage, updateThreadTitle } from '../db/database';
+import {
+  getCustomModelIds,
+  getMessagesByThread,
+  saveMessage,
+  updateThreadTitle,
+} from '../db/database';
 import { sendPromptToAI } from '../services/aiClient';
 import MarkdownMessage from '../components/MarkdownMessage';
 
@@ -25,13 +30,32 @@ interface ChatScreenProps {
   onThreadUpdated?: () => void; // Beritahu parent saat judul/waktu thread diperbarui
 }
 
+function buildModelOptions(): ModelOption[] {
+  const customModels = getCustomModelIds();
+  const base = [...AVAILABLE_MODELS];
+  const providers: ('google' | 'openai' | 'anthropic')[] = ['google', 'openai', 'anthropic'];
+
+  for (const provider of providers) {
+    const customId = customModels[provider]?.trim();
+    if (customId && !base.some((m) => m.id === customId && m.provider === provider)) {
+      base.unshift({
+        id: customId,
+        label: `${customId} (Kustom)`,
+        provider,
+      });
+    }
+  }
+  return base;
+}
+
 export default function ChatScreen({
   threadId,
   onOpenSettings,
   onOpenThreads,
   onThreadUpdated,
 }: ChatScreenProps) {
-  const [selectedModel, setSelectedModel] = useState<ModelOption>(AVAILABLE_MODELS[0]);
+  const [modelOptions] = useState<ModelOption[]>(() => buildModelOptions());
+  const [selectedModel, setSelectedModel] = useState<ModelOption>(() => buildModelOptions()[0]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -153,7 +177,7 @@ export default function ChatScreen({
         </View>
 
         <View style={styles.modelSelector}>
-          {AVAILABLE_MODELS.map((model) => {
+          {modelOptions.map((model) => {
             const isSelected = model.id === selectedModel.id;
             return (
               <TouchableOpacity

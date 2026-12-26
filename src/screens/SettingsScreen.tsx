@@ -18,6 +18,7 @@ import {
   getSavedProvidersStatus,
   saveApiKey,
 } from '../services/keyStorage';
+import { getCustomModelIds, setCustomModelId } from '../db/database';
 
 interface SettingsScreenProps {
   onBack: () => void;
@@ -37,12 +38,24 @@ export default function SettingsScreen({ onBack }: SettingsScreenProps) {
     google: '',
   });
 
+  const [customModels, setCustomModels] = useState<Record<AIProvider, string>>({
+    openai: '',
+    anthropic: '',
+    google: '',
+  });
+
   const [savingProvider, setSavingProvider] = useState<AIProvider | null>(null);
 
   const loadStatus = async () => {
     try {
       const current = await getSavedProvidersStatus();
       setStatus(current);
+      const savedModels = getCustomModelIds();
+      setCustomModels({
+        openai: savedModels.openai || '',
+        anthropic: savedModels.anthropic || '',
+        google: savedModels.google || '',
+      });
     } catch {
       Alert.alert('Gagal', 'Tidak dapat membaca status API Key dari SecureStore.');
     }
@@ -51,6 +64,17 @@ export default function SettingsScreen({ onBack }: SettingsScreenProps) {
   useEffect(() => {
     loadStatus();
   }, []);
+
+  const handleSaveCustomModel = (provider: AIProvider, label: string) => {
+    const modelId = customModels[provider].trim();
+    setCustomModelId(provider, modelId);
+    Alert.alert(
+      'Model Diperbarui',
+      modelId
+        ? `Model kustom untuk ${label} diatur ke "${modelId}".`
+        : `Model kustom untuk ${label} dikembalikan ke default.`
+    );
+  };
 
   const handleSave = async (provider: AIProvider, label: string) => {
     const value = draftKeys[provider].trim();
@@ -182,6 +206,31 @@ export default function SettingsScreen({ onBack }: SettingsScreenProps) {
                     </TouchableOpacity>
                   )}
                 </View>
+
+                <View style={styles.customModelSection}>
+                  <Text style={styles.customModelLabel}>
+                    Model ID Kustom (opsional — default: {item.defaultModelId})
+                  </Text>
+                  <View style={styles.customModelRow}>
+                    <TextInput
+                      style={styles.customModelInput}
+                      placeholder={item.defaultModelId}
+                      placeholderTextColor="#9CA3AF"
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      value={customModels[item.provider]}
+                      onChangeText={(text) =>
+                        setCustomModels((prev) => ({ ...prev, [item.provider]: text }))
+                      }
+                    />
+                    <TouchableOpacity
+                      style={styles.customModelBtn}
+                      onPress={() => handleSaveCustomModel(item.provider, item.name)}
+                    >
+                      <Text style={styles.customModelBtnText}>Atur</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
               </View>
             );
           })}
@@ -273,4 +322,42 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   deleteBtnText: { color: '#DC2626', fontSize: 14, fontWeight: '600' },
+  customModelSection: {
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#F3F4F6',
+  },
+  customModelLabel: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginBottom: 6,
+    fontWeight: '500',
+  },
+  customModelRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  customModelInput: {
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 13,
+    color: '#111827',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  customModelBtn: {
+    backgroundColor: '#E5E7EB',
+    paddingHorizontal: 14,
+    borderRadius: 8,
+    justifyContent: 'center',
+  },
+  customModelBtnText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#374151',
+  },
 });
