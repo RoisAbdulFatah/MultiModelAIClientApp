@@ -1,15 +1,19 @@
 {
   "expo": {
-    "name": "multi-model-ai-client",
+    "name": "Multi-Model AI",
     "slug": "multi-model-ai-client",
+    "owner": "roisabdulfatah",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.roisabdulfatah.multimodelai"
     },
     "android": {
+      "package": "com.roisabdulfatah.multimodelai",
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +24,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b592be48-3904-4cab-8a0b-6313c67dc60d"
+      }
     }
   }
 }
